@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koşucular ve Triatletler İçin Kuvvet Antrenmanı Kılavuzu</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-orange: #f97316;
+            --dark-blue: #0f172a;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--secondary-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--secondary-blue), var(--accent-orange));
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-card {
+            background: rgba(255,255,255,0.95);
+            border-left: 4px solid var(--accent-orange);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+         {
+            body { 
+                background: white !important; 
+                -webkit-print-color-adjust: exact;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Header -->
+    <header class="relative overflow-hidden py-16 px-4">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-orange-600/80"></div>
+        <div class="relative max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 gradient-text">
+                Koşucular ve Triatletler İçin Kuvvet Antrenmanı Kılavuzu
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-6">
+                Hazırlayan: <span class="text-orange-300 font-semibold">Ümit Emre Erdoğan</span>
+            </p>
+            <div class="flex justify-center items-center space-x-6 text-blue-200">
+                <div class="flex items-center">
+                    <i class="fas fa-running mr-2 text-orange-400"></i>
+                    <span>Bilimsel Temelli</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-chart-line mr-2 text-orange-400"></i>
+                    <span>Kanıtlanmış Sonuçlar</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-trophy mr-2 text-orange-400"></i>
+                    <span>Performans Artışı</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Performance Statistics -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-chart-bar mr-3"></i>Bilimsel Performans Verileri
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">%6</div>
+                    <div class="text-blue-200">Koşu Ekonomisi İyileşme</div>
+                    <div class="text-sm text-blue-300 mt-2">6 haftalık ağır kuvvet antrenmanı</div>
+                </div>
+                
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">%6</div>
+                    <div class="text-blue-200">VO2max Hızı Artışı</div>
+                    <div class="text-sm text-blue-300 mt-2">Recreational koşucular</div>
+                </div>
+                
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">%15-25</div>
+                    <div class="text-blue-200">Maksimal Kuvvet Artışı</div>
+                    <div class="text-sm text-blue-300 mt-2">≥80% 1RM yüklerle antrenman</div>
+                </div>
+                
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">↓</div>
+                    <div class="text-blue-200">Yaralanma Riski</div>
+                    <div class="text-sm text-blue-300 mt-2">Tendon sertliği artışı</div>
+                </div>
+                
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">8</div>
+                    <div class="text-blue-200">Hafta Optimum Süre</div>
+                    <div class="text-sm text-blue-300 mt-2">800m ve 2 mil performans gelişimi</div>
+                </div>
+                
+                <div class="stat-card p-6 rounded-xl card-hover">
+                    <div class="text-3xl text-orange-400 mb-2">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-white mb-2">+</div>
+                    <div class="text-blue-200">Moleküler Adaptasyon</div>
+                    <div class="text-sm text-blue-300 mt-2">MMP-I, MMP-III, decorin artışı</div>
+                </div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 mb-12">
+                <h3 class="text-2xl font-bold text-center mb-6">Kuvvet Antrenmanı Performans Artışları</h3>
+                <div style="height: 400px;">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Guidelines -->
+    <section class="py-12 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-clipboard-list mr-3"></i>Pratik Antrenman İpuçları
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">
+                        <i class="fas fa-calendar-alt mr-2"></i>Antrenman Sıklığı
+                    </h3>
+                    <ul class="space-y-2 text-blue-100">
+                        <li>• Haftada 2-3 kez kuvvet antrenmanı</li>
+                        <li>• Her seans 20-30 dakika</li>
+                        <li>• Dinlenme günü: 48-72 saat arası</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Yoğunluk Rehberi
+                    </h3>
+                    <ul class="space-y-2 text-blue-100">
+                        <li>• Başlangıç: %60-70 maksimal effort</li>
+                        <li>• Orta seviye: %70-80 maksimal effort</li>
+                        <li>• İleri seviye: %80-90 maksimal effort</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">
+                        <i class="fas fa-arrow-up mr-2"></i>Progresyon Prensipleri
+                    </h3>
+                    <ul class="space-y-2 text-blue-100">
+                        <li>• 2 hafta aynı yoğunluk → %10-15 artış</li>
+                        <li>• Hacim artışı: Haftalık maksimum %10</li>
+                        <li>• Form öncelikli → sonra yoğunluk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercises Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-dumbbell mr-3"></i>Temel Egzersizler
+            </h2>
+            
+            <!-- Exercise 1: Plank -->
+            <div class="exercise-card rounded-xl p-6 mb-8 card-hover">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-grip-lines text-orange-500 mr-3"></i>1. Plank Egzersizi
+                        </h3>
+                        <div class="mb-4">
+                            <div class="text-lg font-semibold text-orange-600 mb-2">Core Stabilite İyileşmesi: %25-30</div>
+                            <div class="bg-gray-200 rounded-full h-3 mb-4">
+                                <div class="progress-bar w-3/4 h-3 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Başlangıç:</span>
+                                <span>30 saniye, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">4. hafta hedefi:</span>
+                                <span>45 saniye, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">8. hafta hedefi:</span>
+                                <span>60-90 saniye, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">İleri seviye:</span>
+                                <span>2 dakika+</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <img src="https://www.verywellfit.com/thmb/itFfCE69ZVEH187YddW9ByCAstg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/plankpose_annotations1-5be60d7d46e0fb0026375f56.jpg" 
+                             alt="Plank Egzersizi" 
+                             class="max-w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Squat -->
+            <div class="exercise-card rounded-xl p-6 mb-8 card-hover">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-arrow-down text-orange-500 mr-3"></i>2. Bodyweight Squat
+                        </h3>
+                        <div class="mb-4">
+                            <div class="text-lg font-semibold text-orange-600 mb-2">Alt Vücut Kuvvet Artışı: %20-25</div>
+                            <div class="bg-gray-200 rounded-full h-3 mb-4">
+                                <div class="progress-bar w-4/5 h-3 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Başlangıç:</span>
+                                <span>10-15 tekrar, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">4. hafta:</span>
+                                <span>15-20 tekrar, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">8. hafta:</span>
+                                <span>20-30 tekrar, 3-4 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">İleri:</span>
+                                <span>Jump squat varyasyonları</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <img src="https://www.realsimple.com/thmb/8n1R3DyNvVKSAGn8Lzif7zRB8Jg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/squat-infographic-d23c1dafcaef4c688ee7d6f828c8dd1b.png" 
+                             alt="Squat Egzersizi" 
+                             class="max-w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Lunge -->
+            <div class="exercise-card rounded-xl p-6 mb-8 card-hover">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-walking text-orange-500 mr-3"></i>3. Lunge Egzersizi
+                        </h3>
+                        <div class="mb-4">
+                            <div class="text-lg font-semibold text-orange-600 mb-2">Unilateral Kuvvet Gelişimi: %15-20</div>
+                            <div class="bg-gray-200 rounded-full h-3 mb-4">
+                                <div class="progress-bar w-3/5 h-3 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Başlangıç:</span>
+                                <span>8-12 tekrar/bacak, 2-3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">4. hafta:</span>
+                                <span>12-15 tekrar/bacak, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">8. hafta:</span>
+                                <span>15-20 tekrar/bacak, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">İleri:</span>
+                                <span>Walking, lateral lunges</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <img src="https://spotebi.com/wp-content/uploads/2014/10/lunges-exercise-illustration.jpg" 
+                             alt="Lunge Egzersizi" 
+                             class="max-w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Push-up -->
+            <div class="exercise-card rounded-xl p-6 mb-8 card-hover">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-hand-paper text-orange-500 mr-3"></i>4. Push-Up
+                        </h3>
+                        <div class="mb-4">
+                            <div class="text-lg font-semibold text-orange-600 mb-2">Üst Vücut Kuvvet Artışı: %18-23</div>
+                            <div class="bg-gray-200 rounded-full h-3 mb-4">
+                                <div class="progress-bar w-4/5 h-3 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Başlangıç:</span>
+                                <span>5-10 tekrar, 2-3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">4. hafta:</span>
+                                <span>10-15 tekrar, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">8. hafta:</span>
+                                <span>15-25 tekrar, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">İleri:</span>
+                                <span>Diamond, decline push-ups</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <img src="https://athleanx.com/wp-content/uploads/2019/03/push-ups-proper-form-1024x576.jpg" 
+                             alt="Push-up Egzersizi" 
+                             class="max-w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 5: Single-leg Glute Bridge -->
+            <div class="exercise-card rounded-xl p-6 mb-8 card-hover">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-bridge text-orange-500 mr-3"></i>5. Single-Leg Glute Bridge
+                        </h3>
+                        <div class="mb-4">
+                            <div class="text-lg font-semibold text-orange-600 mb-2">Glute Aktivasyon Artışı: %30-35</div>
+                            <div class="bg-gray-200 rounded-full h-3 mb-4">
+                                <div class="progress-bar w-5/6 h-3 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Başlangıç:</span>
+                                <span>8-10 tekrar/bacak, 2 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">4. hafta:</span>
+                                <span>12-15 tekrar/bacak, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">8. hafta:</span>
+                                <span>15-20 tekrar/bacak, 3 set</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">Fayda:</span>
+                                <span>Hip stabilite geliştirme</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <img src="https://spotebi.com/wp-content/uploads/2015/01/single-leg-bridge-exercise-illustration.jpg" 
+                             alt="Single-leg Glute Bridge Egzersizi" 
+                             class="max-w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Programs -->
+    <section class="py-12 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-calendar-week mr-3"></i>12 Haftalık Antrenman Programı
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Beginner -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl text-green-400 mb-3">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-green-300">Başlangıç Seviyesi</h3>
+                        <p class="text-blue-200">(1-4. hafta)</p>
+                    </div>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            Haftada 2 kez
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            5 temel egzersiz
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            Her egzersiz: 2-3 set
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            Dinlenme: 60-90 saniye
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            Toplam süre: 20-25 dakika
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Intermediate -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl text-yellow-400 mb-3">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-yellow-300">Orta Seviye</h3>
+                        <p class="text-blue-200">(5-8. hafta)</p>
+                    </div>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            Haftada 2-3 kez
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            6-7 egzersiz (varyasyonlar)
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            Her egzersiz: 3 set
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            Dinlenme: 45-60 saniye
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            Toplam süre: 25-35 dakika
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Advanced -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl text-red-400 mb-3">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-red-300">İleri Seviye</h3>
+                        <p class="text-blue-200">(9-12. hafta)</p>
+                    </div>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-red-400 mr-3"></i>
+                            Haftada 3 kez
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-red-400 mr-3"></i>
+                            8-10 egzersiz (ileri varyasyonlar)
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-red-400 mr-3"></i>
+                            Her egzersiz: 3-4 set
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-red-400 mr-3"></i>
+                            Dinlenme: 30-45 saniye
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-red-400 mr-3"></i>
+                            Toplam süre: 35-45 dakika
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-play-circle mr-3"></i>Uygulama Videoları
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">30 Dakikalık Tam Antrenman</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/R_tb3bpU8x0" 
+                                title="30 Min Bodyweight Strength Workout" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">8 Temel Egzersiz</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/MXuvoLdZcZ0" 
+                                title="8 Simple Strength Exercises" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">Güçlenme ve Hızlanma</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/FuSxQvec3NA" 
+                                title="Get Stronger Get Faster" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">Koşucular İçin Önemli Egzersizler</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/vv54e5YR6uA" 
+                                title="Most Important Exercises for Runners" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition & Recovery -->
+    <section class="py-12 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-apple-alt mr-3"></i>Beslenme ve Toparlanma
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">
+                        <i class="fas fa-utensils mr-2"></i>Beslenme İpuçları
+                    </h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-orange-400 mr-3 mt-1"></i>
+                            <span>Antrenman sonrası 30 dk içinde protein alımı</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-balance-scale text-orange-400 mr-3 mt-1"></i>
+                            <span>Karbohidrat:Protein oranı 3:1 (recovery için)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-weight text-orange-400 mr-3 mt-1"></i>
+                            <span>Günlük 1.6-2.2g/kg protein ihtiyacı</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-4 text-orange-300">
+                        <i class="fas fa-bed mr-2"></i>Toparlanma İpuçları
+                    </h3>
+                    <ul class="space-y-3 text-blue-100">
+                        <li class="flex items-start">
+                            <i class="fas fa-moon text-orange-400 mr-3 mt-1"></i>
+                            <span>7-9 saat kaliteli uyku</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-walking text-orange-400 mr-3 mt-1"></i>
+                            <span>Aktif recovery günlerinde hafif yürüyüş</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-spa text-orange-400 mr-3 mt-1"></i>
+                            <span>Stretching ve foam rolling</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Guidelines -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-shield-alt mr-3"></i>Güvenlik ve Uyarılar
+            </h2>
+            
+            <div class="bg-red-900/30 backdrop-blur-lg border border-red-500/50 rounded-xl p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-red-300">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>Antrenman Öncesi
+                        </h3>
+                        <ul class="space-y-2 text-red-100">
+                            <li>• Doktor onayı alınması (özellikle yaşlılar için)</li>
+                            <li>• 5-10 dakika ısınma zorunluluğu</li>
+                            <li>• Form kontrolü öncelikli</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-red-300">
+                            <i class="fas fa-first-aid mr-2"></i>Antrenman Sonrası
+                        </h3>
+                        <ul class="space-y-2 text-red-100">
+                            <li>• 5-10 dakika soğuma rutinleri</li>
+                            <li>• Yaralanma belirtilerinde durdurma</li>
+                            <li>• Aşırı zorlamadan kaçınma</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scientific Sources -->
+    <section class="py-12 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">
+                <i class="fas fa-graduation-cap mr-3"></i>Bilimsel Kaynaklar
+            </h2>
+            
+            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl text-blue-400 mb-3">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h4 class="font-bold text-blue-300">Nature 2025</h4>
+                        <p class="text-sm text-blue-200">Tendon adaptasyon çalışmaları</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-3xl text-green-400 mb-3">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="font-bold text-green-300">PMC 2024</h4>
+                        <p class="text-sm text-green-200">Performans araştırmaları</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-3xl text-purple-400 mb-3">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4 class="font-bold text-purple-300">Sports Medicine</h4>
+                        <p class="text-sm text-purple-200">Meta-analiz çalışmaları</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-3xl text-orange-400 mb-3">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4 class="font-bold text-orange-300">BMC Sports Science</h4>
+                        <p class="text-sm text-orange-200">Endurance araştırmaları</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 bg-gray-900">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-4">
+                <h3 class="text-2xl font-bold gradient-text mb-2">
+                    Hazırlayan: Ümit Emre Erdoğan
+                </h3>
+                <p class="text-gray-400">
+                    Bu kılavuz güncel bilimsel araştırmalara dayanarak hazırlanmıştır.
+                </p>
+            </div>
+            <div class="text-sm text-gray-500">
+                <p>© 2025 - Tüm hakları saklıdır. Bilimsel kaynaklardan derlenmiştir.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Performance Chart
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Koşu Ekonomisi', 'VO2max Hızı', 'VO2max Genel', 'Maksimal Kuvvet', 'Core Stabilite', 'Glute Aktivasyon'],
+                datasets: [{
+                    label: 'Performans Artışı (%)',
+                    data: [6, 6, 5, 20, 27.5, 32.5],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(139, 92, 246, 0.8)',
+                        'rgba(249, 115, 22, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(16, 185, 129, 1)',
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(139, 92, 246, 1)',
+                        'rgba(249, 115, 22, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 35,
+                        ticks: {
+                            color: 'white',
+                            font: {
+                                size: 12
+                            },
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white',
+                            font: {
+                                size: 11
+                            },
+                            maxRotation: 45
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-bar');
+                    progressBars.forEach(bar => {
+                        const width = bar.style.width || bar.classList.contains('w-3/4') ? '75%' : 
+                                     bar.classList.contains('w-4/5') ? '80%' : 
+                                     bar.classList.contains('w-3/5') ? '60%' : 
+                                     bar.classList.contains('w-5/6') ? '83%' : '75%';
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.exercise-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDnnSRMlua%2F2d10dN2ztZEllh29oHG8o5JVskIXZ93sxA0V3SgZE2Ea83Tg4lklDCXDGfaRH98D38DKj57hv7r3LsQNO%2FvfpiZ3JYODl%2FDmM0GxxL0RhpGMWmZcLtiTlyRKp4u%2FQGd%2FHSGbMps%2BcY6EG9RdUpfbq7cVYmEoZvcVxlYqTVTqn5%2Bdsr8b6YA0P78AtGVdVPRV3mAe3V1lFF%2B%2FoHLKB8dVOCbyWdEP1EEPnx%2F1SERqTu6CNxaO6WQvvvDLPykGhZocvvtMjTq2Um8Z%2BlBVOmKjh6TDi8z4Mx1Rzh%2BX71lYn6vIlf2hbZof1RMyAsTeyjm88rdA3LIpRpRjdZxO8h%2F5Q4FDd%2FhTHWelS1tgVQDI%2BqPe%2B27rlpBDhslIoxEARCL%2FTZ9lw06X5LMmSAtP2znPnfqsyHI3X%2F6MFWsbQ2RBeS0SLnFAQvA57s3qWImwTBwUW94ti82RXK0vrrZ5c26pDz33ht%2F9NX8jothxog2sSalJ1f4W4zp8ZkBfITRdCSevAVMXXsuJOoKvJZkJO7WbATKaaN8VgKgS1s";
+        window.__genspark_locale = "en-US";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDnnSRMlua/2d10dN2ztZEllh29oHG8o5JVskIXZ93sxA0V3SgZE2Ea83Tg4lklDCXDGfaRH98D38DKj57hv7r3LsQNO/vfpiZ3JYODl/DmM0GxxL0RhpGMWmZcLtiTlyRKp4u/QGd/HSGbMps+cY6EG9RdUpfbq7cVYmEoZvcVxlYqTVTqn5+dsr8b6YA0P78AtGVdVPRV3mAe3V1lFF+/oHLKB8dVOCbyWdEP1EEPnx/1SERqTu6CNxaO6WQvvvDLPykGhZocvvtMjTq2Um8Z+lBVOmKjh6TDi8z4Mx1Rzh+X71lYn6vIlf2hbZof1RMyAsTeyjm88rdA3LIpRpRjdZxO8h/5Q4FDd/hTHWelS1tgVQDI+qPe+27rlpBDhslIoxEARCL/TZ9lw06X5LMmSAtP2znPnfqsyHI3X/6MFWsbQ2RBeS0SLnFAQvA57s3qWImwTBwUW94ti82RXK0vrrZ5c26pDz33ht/9NX8jothxog2sSalJ1f4W4zp8ZkBfITRdCSevAVMXXsuJOoKvJZkJO7WbATKaaN8VgKgS1s";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
